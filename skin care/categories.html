@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Skin Co</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Crimson Text", serif;
+  }
+
+  body {
+    background-color: #ffe6f0;
+  }
+
+  .logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+  }
+
+  .sec-navbar {
+    background-color: white;
+  }
+
+  .nav-container {
+    background-color: white;
+  }
+
+  /* Search bar */
+  .search-bar {
+    background-color: palevioletred;
+    border-radius: 50px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    max-width: 500px;
+    padding: 20px;
+
+  }
+
+  .search-bar input {
+    background-color: palevioletred;
+    color: #fff;
+    padding-left: 20px;
+
+
+  }
+
+  .search-bar input::placeholder {
+    color: #fff;
+    opacity: 0.9;
+  }
+
+  .search-bar .btn {
+    background-color: transparent;
+    color: blue;
+    border: none;
+    font-size: 1.2rem;
+    padding-right: 20px;
+  }
+
+  /* Profile image */
+  .profile {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+  }
+
+  /* Navigation links */
+  .nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
+
+  .nav-links a.active,
+  .nav-links a:hover {
+    color: #d84b92;
+  }
+
+
+
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .search-bar {
+      width: 100%;
+    }
+  }
+
+  .hero-section {
+    background-color: #ffcfe0;
+    padding: 80px 0;
+  }
+
+  .badge-box {
+    background-color: #f07da3;
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 10px;
+  }
+
+  .badge-text {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .highlight {
+    color: #ff69b4;
+  }
+
+  .highlight2 {
+    color: #f17ca8;
+  }
+
+  .btn-shop {
+    background-color: #f26ea5;
+    color: white;
+    border-radius: 10px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .btn-shop:hover {
+    background-color: #e1578b;
+  }
+
+  .profile-group {
+    display: flex;
+  }
+
+  .profile-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin-left: -10px;
+    object-fit: cover;
+  }
+
+  .footer-section {
+    background: linear-gradient(90deg, #fcd5dc, #f6a5c0);
+    color: #2a2a2a;
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+    padding-top: 50px;
+  }
+
+  .footer-logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .footer-section h6 {
+    color: #2a2a2a;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .footer-section a {
+    text-decoration: none;
+    color: #2a2a2a;
+    transition: color 0.3s;
+    font-size: 18px;
+  }
+
+  .footer-section a:hover {
+    color: #fff;
+  }
+
+  .social-icons a {
+    font-size: 1.3rem;
+    color: #2a2a2a;
+    margin-right: 10px;
+    transition: color 0.3s, transform 0.2s;
+  }
+
+  .social-icons a:hover {
+    color: #fff;
+    transform: scale(1.2);
+  }
+
+  .footer-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 4px solid #fff;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    padding-top: 15px;
+    font-size: 0.9rem;
+  }
+
+  .shop-section {
+    padding: 50px 20px;
+  }
+
+  .side-img {
+    height: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  .btn-pink {
+    background-color: #e91e63;
+    color: #fff;
+  }
+
+  .filter-section {
+    background: #ffe6ef;
+    border-radius: 15px;
+    height: 100%;
+  }
+
+  .product-card {
+    background: #ffe6ef;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    padding-bottom: 10px;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .discount {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #ff4081;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #e91e63;
+    font-size: 18px;
+  }
+
+  .info {
+    padding: 10px;
+  }
+
+  .btn-buy {
+    background-color: #e91e63;
+    color: #fff;
+    font-size: 13px;
+  }
+
+  .bot-img {
+    width: 300px;
+    height: 300px;
+  }
+   /* Dropdown Menu */
+    .dropdown-menu-custom {
+      position: absolute;
+      top: 80px;
+      right: 60px;
+      background-color: #ff7eb9;
+      border-radius: 10px;
+      color: white;
+      width: 260px;
+      padding: 10px 0;
+      display: none;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .dropdown-menu-custom h5 {
+      font-size: 18px;
+      font-weight: bold;
+      border-bottom: 1px solid rgba(255,255,255,0.6);
+      padding: 10px 20px;
+      margin-bottom: 8px;
+    }
+
+    .dropdown-menu-custom a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: white;
+      padding: 10px 20px;
+      transition: 0.3s;
+    }
+
+    .dropdown-menu-custom a:hover {
+      background-color: #ff5da2;
+    }
+
+    .arrow {
+      font-weight: bold;
+    }
+</style>
+
+<body>
+  <!-- Navbar -->
+  <div class="nav-container">
+    <nav class="navbar navbar-expand-lg bg-white  py-3">
+      <div class="container d-flex justify-content-between align-items-center">
+
+        <div class="col-md-2 text-center text-md-start mb-4 mb-md-0">
+          <img src="images/b7ac4ff1-4b80-4eb6-b551-151bcfbbbf29-removebg-preview 1.png" alt="Aurora Skin Co Logo"
+            class="footer-logo mb-2">
+          <h6 class="fw-bold text-dark">Aurora Skin Co</h6>
+        </div>
+
+        <div class="container mt-3 d-flex justify-content-center">
+          <form class="search-bar w-100 w-md-75 w-lg-50">
+            <input class="form-control border-0" type="search" placeholder="Cleansure skin care" aria-label="Search">
+            <button class="btn" type="submit"><i class="bi bi-search"></i></button>
+          </form>
+        </div>
+
+        <!-- Right icons -->
+        <div class="small d-flex align-items-center">
+          <img src="images/Skine care website images.png" class="profile rounded-circle me-3" alt="Profile"
+            id="profileIcon">
+          <a href="heart.html" class="me-3 text-dark fs-5 fw-bold"><i class="bi bi-heart"></i></a>
+          <a href="cart.html" class="me-3 text-dark fs-5 fw-bold"><i class="bi bi-cart"></i></a>
+          <a href="bell.html" class="text-dark fs-5 fw-bold"><i class="bi bi-bell"></i></a>
+          <!-- Dropdown Menu -->
+          <div class="dropdown-menu-custom" id="profileMenu">
+            <h5 class="text-center">My Accounts</h5>
+            <a href="personal-info.html">Personal Information <span class="arrow">→</span></a>
+            <a href="my-orders.html">My Order <span class="arrow">→</span></a>
+            <a href="tracking-order.html">Tracking Order <span class="arrow">→</span></a>
+            <a href="password-manager.html">Password Manager <span class="arrow">→</span></a>
+            <a href="logout.html">Logout <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+
+
+
+
+    <!-- Navigation Links -->
+    <div class="nav-links text-center py-2">
+      <a href="index.html" class="mx-3 active fw-bold">Home</a>
+      <a href="shop.html" class="mx-3 fw-bold">Shop</a>
+      <a href="categories.html" class="mx-3 fw-bold">Categories</a>
+      <a href="blogs.html" class="mx-3 fw-bold">Blogs</a>
+      <a href="contact.html" class="mx-3 fw-bold">Contact us</a>
+    </div>
+
+
+  </div>
+  <section class="container-fluid my-4">
+    <div class="row">
+
+      <!-- Left Filter Section -->
+      <div class="col-lg-3 col-md-4 p-4 filter-section">
+        <h5 class="fw-bold mb-3">Filter Section</h5>
+
+        <h6 class="fw-bold">Types of Products</h6>
+        <div class="form-check"><input class="form-check-input" type="checkbox"> <label>Cleanser</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox"> <label>Moisturizers</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox"> <label>Serums</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox"> <label>Masks & Exfoliators</label>
+        </div>
+        <div class="form-check"><input class="form-check-input" type="checkbox"> <label>Eye & Lipcare</label></div>
+
+        <hr>
+        <h6 class="fw-bold">Special Offer</h6>
+        <div class="form-check"><input class="form-check-input" type="checkbox"> <label>Discount</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox"> <label>Buy 1 Get 1</label></div>
+
+        <hr>
+        <h6 class="fw-bold">Price Section</h6>
+        <div class="form-check"><input class="form-check-input" type="radio" name="price"> <label>Low to High</label>
+        </div>
+        <div class="form-check"><input class="form-check-input" type="radio" name="price"> <label>High to Low</label>
+        </div>
+
+        <hr>
+        <h6 class="fw-bold">Ratings</h6>
+        <div class="form-check"><input class="form-check-input" type="radio" name="rate"> <label>5 Star ★★★★★</label>
+        </div>
+        <div class="form-check"><input class="form-check-input" type="radio" name="rate"> <label>4 Star & Above</label>
+        </div>
+
+        <a href="submit.html" class="btn btn-pink mt-3 w-100 text-decoration-none text-white">Submit</a>
+
+        <img src="images/9ced03f3-570d-4e65-b8c9-28479fe4e3cb-removebg-preview 1.png" class="bot-img">
+      </div>
+
+      <!-- Right Product Cards -->
+      <div class="col-lg-9 col-md-8">
+        <div class="row g-4">
+
+          <!-- Card 1 (Clickable) -->
+          <div class="col-md-4">
+            <div class="product-card" onclick="window.location.href='product1.html'">
+              <span class="discount">35%</span>
+              <i class="bi bi-heart-fill heart"></i>
+              <img src="images/ChatGPT Image Aug 13, 2025, 06_33_32 AM 1.png" class="img-fluid">
+              <div class="info">
+                <h6>The Gentle Foaming Cleanser</h6>
+                <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group mt-3">
+  <a href="cart.html" class="btn btn-sm btn-light">Add +</a>
+  <a href="proceed.html" class="btn btn-sm btn-buy">Buy Now</a>
+</div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 More Cards -->
+          <div class="col-md-4">
+            <div class="product-card">
+              <span class="discount">35%</span>
+              <i class="bi bi-heart-fill heart"></i>
+              <img src="images/ChatGPT Image Aug 13, 2025, 07_00_29 AM 1.png" class="img-fluid">
+              <div class="info">
+                <h6>Hydrating Milk Cleanser</h6>
+                <div class="d-flex justify-content-between align-items-center">
+                 
+                  <div class="btn-group mt-3">
+  <a href="cart.html" class="btn btn-sm btn-light">Add +</a>
+  <a href="proceed.html" class="btn btn-sm btn-buy">Buy Now</a>
+</div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="product-card">
+              <span class="discount">35%</span>
+              <i class="bi bi-heart-fill heart"></i>
+              <img src="images/ChatGPT Image Aug 13, 2025, 07_06_07 AM 1.png" class="img-fluid">
+              <div class="info">
+                <h6>Vitamin C Face Cream</h6>
+                <div class="d-flex justify-content-between align-items-center">
+               <a href="cart.html" class="btn btn-sm btn-light">Add +</a>
+  <a href="proceed.html" class="btn btn-sm btn-buy">Buy Now</a>    
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="product-card">
+              <span class="discount">35%</span>
+              <i class="bi bi-heart-fill heart"></i>
+              <img src="images/ChatGPT Image Aug 13, 2025, 07_26_23 AM 1.png" class="img-fluid">
+              <div class="info">
+                <h6>Brightening Day Cream</h6>
+                <div class="d-flex justify-content-between align-items-center">
+                  <button class="btn btn-sm btn-light">Add +</button>
+                  <button class="btn btn-sm btn-buy">Buy Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="product-card">
+              <span class="discount">35%</span>
+              <i class="bi bi-heart-fill heart"></i>
+              <img src="images/ChatGPT Image Aug 13, 2025, 07_48_27 AM 1.png" class="img-fluid">
+              <div class="info">
+                <h6>Revive Night Cream</h6>
+                <div class="d-flex justify-content-between align-items-center">
+                  <button class="btn btn-sm btn-light">Add +</button>
+                  <button class="btn btn-sm btn-buy">Buy Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="product-card">
+              <span class="discount">35%</span>
+              <i class="bi bi-heart-fill heart"></i>
+              <img src="images/ChatGPT Image Aug 13, 2025, 07_52_36 AM 1.png" class="img-fluid">
+              <div class="info">
+                <h6>Soothing Aloe Gel</h6>
+                <div class="d-flex justify-content-between align-items-center">
+                  <button class="btn btn-sm btn-light">Add +</button>
+                  <button class="btn btn-sm btn-buy">Buy Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="product-card">
+              <span class="discount">35%</span>
+              <i class="bi bi-heart-fill heart"></i>
+              <img src="images/ChatGPT Image Aug 13, 2025, 07_57_58 AM 1.png" class="img-fluid">
+              <div class="info">
+                <h6>Vitamin E Serum</h6>
+                <div class="d-flex justify-content-between align-items-center">
+                  <button class="btn btn-sm btn-light">Add +</button>
+                  <button class="btn btn-sm btn-buy">Buy Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="product-card">
+              <span class="discount">35%</span>
+              <i class="bi bi-heart-fill heart"></i>
+              <img src="images/ChatGPT Image Aug 13, 2025, 08_08_06 AM 1.png" class="img-fluid">
+              <div class="info">
+                <h6>Hydra Glow Essence</h6>
+                <div class="d-flex justify-content-between align-items-center">
+                  <button class="btn btn-sm btn-light">Add +</button>
+                  <button class="btn btn-sm btn-buy">Buy Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="product-card">
+              <span class="discount">35%</span>
+              <i class="bi bi-heart-fill heart"></i>
+              <img src="images/ChatGPT Image Aug 13, 2025, 08_13_59 AM 1.png" class="img-fluid">
+              <div class="info">
+                <h6>Hyaluronic Serum</h6>
+                <div class="d-flex justify-content-between align-items-center">
+                  <button class="btn btn-sm btn-light">Add +</button>
+                  <button class="btn btn-sm btn-buy">Buy Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer-section py-5">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <!-- Left Logo -->
+        <div class="col-md-2 text-center text-md-start mb-4 mb-md-0">
+          <img src="images/b7ac4ff1-4b80-4eb6-b551-151bcfbbbf29-removebg-preview 1.png" alt="Aurora Skin Co Logo"
+            class="footer-logo mb-2">
+          <h6 class="fw-bold text-dark">Aurora Skin Co</h6>
+        </div>
+
+        <!-- About Us -->
+        <div class="col-md-2 mb-4 mb-md-0">
+          <h6 class="fw-bold mb-3">About Us</h6>
+          <ul class="list-unstyled">
+            <li><a href="#">Who We Are</a></li>
+            <li><a href="#">Our Mission</a></li>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-2 mb-4 mb-md-0">
+          <h6 class="fw-bold mb-3">Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="#">Browse</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Social -->
+        <div class="col-md-2 mb-4 mb-md-0">
+          <h6 class="fw-bold mb-3">Contact & Social</h6>
+          <p class="mb-1">123 Saik Street, Chennai, TN</p>
+          <p class="mb-1">+91-7867980-688</p>
+          <p class="mb-2">Aur@auroraskinco.com</p>
+        </div>
+
+        <div class="col-md-2 mb-4 mb-md-0">
+          <div class="social-icons mt-3">
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-google"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+          </div>
+        </div>
+
+
+        <!-- Right Image -->
+        <div class="col-md-2 text-center">
+          <img src="images/7f05010c-beab-4a8b-b879-b05ccee3f9cb 1.png" alt="Model Image"
+            class="footer-image img-fluid rounded-circle">
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom text-center mt-2">
+        <p class="mb-1">© 2025 Aurora Skin Co. All rights reserved.</p>
+        <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Select all heart icons
+    const hearts = document.querySelectorAll('.heart-icon');
+
+    hearts.forEach(heart => {
+      heart.addEventListener('click', () => {
+        heart.classList.toggle('active');
+
+        // Optionally toggle icon type (Bootstrap icon fill)
+        const icon = heart.querySelector('i');
+        if (heart.classList.contains('active')) {
+          icon.classList.remove('bi-heart');
+          icon.classList.add('bi-heart-fill');
+        } else {
+          icon.classList.remove('bi-heart-fill');
+          icon.classList.add('bi-heart');
+        }
+      });
+    });
+  </script>
+  <script>
+    function showPopup() {
+      document.getElementById("popup").style.display = "block";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
+  <!-- Script -->
+  <script>
+    const profileIcon = document.getElementById('profileIcon');
+    const profileMenu = document.getElementById('profileMenu');
+
+    profileIcon.addEventListener('click', () => {
+      profileMenu.style.display =
+        profileMenu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Hide dropdown when clicking outside
+    window.addEventListener('click', (e) => {
+      if (!profileIcon.contains(e.target) && !profileMenu.contains(e.target)) {
+        profileMenu.style.display = 'none';
+      }
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
